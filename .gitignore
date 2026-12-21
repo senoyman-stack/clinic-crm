@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# קובץ הדוגמה של משתני הסביבה (בלי ערכים) – כן עולה לריפו
+!.env.example
+
+# מסמכים פרטיים שלא עולים לריפו הציבורי
+*.docx
+*.pdf

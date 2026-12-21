@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# מערכת CRM לקליניקה לתרפיה באומנות
 
-## Getting Started
+מערכת לניהול קליניקה פרטית לתרפיה באומנות, שבה עובדת מטפלת אחת. המערכת מרכזת במקום אחד את ניהול המטופלים, היומן, התשלומים והתקשורת.
 
-First, run the development server:
+פרויקט גמר בקורס אוטומציה עסקית. המערכת נבנתה עם Claude Code.
+
+## הכתובת החיה
+
+_תעודכן אחרי ההעלאה ל-Vercel._
+
+## משתמש דמו
+
+| | |
+|---|---|
+| מייל | _יעודכן_ |
+| סיסמה | _יעודכן_ |
+
+> כל הנתונים במערכת הם נתוני דמו פיקטיביים, ואין בה מידע של מטופלים אמיתיים.
+
+## התהליך המרכזי
+
+1. הורה או מטופל ממלאים **שאלון קליטה** מקוון.
+2. במערכת נוצר מטופל חדש בסטטוס "ממתין".
+3. **AI** קורא את השאלון ומחזיר JSON מובנה: דחיפות, סוג טיפול מומלץ וסיכום.
+4. לפי התשובה של ה-AI נוצרת משימה בדשבורד, בעדיפות המתאימה.
+5. נשלחים **מיילים אוטומטיים**: אישור להורה והתראה למטפלת.
+6. **תהליך מתוזמן** שולח תזכורת 24 שעות לפני כל פגישה.
+
+## טכנולוגיות
+
+| רכיב | כלי |
+|---|---|
+| ממשק ושרת | Next.js (App Router), TypeScript, Tailwind CSS |
+| מסד נתונים והתחברות | Supabase (שרתים באירופה) |
+| אחסון | Vercel |
+
+## אבטחה
+
+- מפתחות וסיסמאות נשמרים רק במשתני סביבה. כל קובצי `.env` חסומים ב-`.gitignore`.
+- הקובץ [`.env.example`](.env.example) מראה אילו משתנים נדרשים, בלי ערכים.
+- לפני כל commit רצה בדיקה אוטומטית (secretlint), שחוסמת קוד שנכנסו אליו מפתחות.
+
+## הרצה מקומית
 
 ```bash
+npm install
+cp .env.example .env.local   # ולמלא ערכים
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+אחרי ההרצה המערכת זמינה בכתובת http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## English summary
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A CRM for a solo art-therapy clinic: patients, calendar, payments, and an online intake form. Submitted intake forms are triaged by AI (structured JSON output), which creates prioritized tasks and triggers automatic emails. A daily scheduled job sends appointment reminders. Built with Next.js, Supabase and Vercel as a final project in a business-automation course. All data in the live demo is fictional.

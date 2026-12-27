@@ -6,7 +6,7 @@
 
 ## הכתובת החיה
 
-_תעודכן אחרי ההעלאה ל-Vercel._
+https://clinic-crm-gray-three.vercel.app
 
 ## משתמש דמו
 

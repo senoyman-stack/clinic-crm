@@ -1,6 +1,7 @@
 import Image from "next/image";
+import { LoginForm } from "./login-form";
 
-// דף הכניסה – שלב 0: תצוגה בלבד. הכניסה האמיתית (Supabase + אימות דו-שלבי) תחובר בשלב הבא.
+// דף הכניסה. מי שכבר מחובר מועבר אוטומטית לדשבורד (ב-proxy).
 export default function LoginPage() {
   return (
     <main className="flex flex-1 items-center justify-center p-6">
@@ -12,39 +13,7 @@ export default function LoginPage() {
             <p className="mt-1 text-sm text-muted">כניסה למערכת הניהול</p>
           </div>
         </div>
-
-        <form className="flex flex-col gap-4">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-sm font-semibold">דואר אלקטרוני</span>
-            <input
-              type="email"
-              name="email"
-              autoComplete="email"
-              dir="ltr"
-              required
-              className="min-h-11 rounded-xl border border-line px-3 text-left outline-none focus:border-brand focus:ring-2 focus:ring-aqua"
-            />
-          </label>
-          <label className="flex flex-col gap-1.5">
-            <span className="text-sm font-semibold">סיסמה</span>
-            <input
-              type="password"
-              name="password"
-              autoComplete="current-password"
-              dir="ltr"
-              required
-              className="min-h-11 rounded-xl border border-line px-3 text-left outline-none focus:border-brand focus:ring-2 focus:ring-aqua"
-            />
-          </label>
-          <button
-            type="submit"
-            disabled
-            className="mt-2 min-h-11 rounded-xl bg-brand font-bold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70"
-          >
-            כניסה
-          </button>
-          <p className="text-center text-xs text-muted">הכניסה תופעל בקרוב</p>
-        </form>
+        <LoginForm />
       </div>
     </main>
   );

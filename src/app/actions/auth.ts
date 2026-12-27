@@ -13,15 +13,27 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
     return { error: "יש למלא דואר אלקטרוני וסיסמה." };
   }
 
-  const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  let error;
+  try {
+    const supabase = await createClient();
+    ({ error } = await supabase.auth.signInWithPassword({ email, password }));
+  } catch (e) {
+    console.error("שגיאת כניסה (חריגה):", e);
+    return { error: "לא הצלחנו להתחבר כרגע. נסו שוב בעוד רגע. (קוד: config)" };
+  }
 
   if (error) {
-    if (error.status === 400) {
+    if (error.code === "invalid_credentials") {
       return { error: "הדואר האלקטרוני או הסיסמה שגויים." };
     }
-    console.error("שגיאת כניסה:", error.message);
-    return { error: "לא הצלחנו להתחבר כרגע. נסו שוב בעוד רגע." };
+    if (error.status === 429) {
+      return { error: "היו יותר מדי ניסיונות כניסה. נסו שוב בעוד כמה דקות." };
+    }
+    console.error("שגיאת כניסה:", error.status, error.code, error.message);
+    // הקוד מוצג כדי לעזור באיתור תקלות; הוא לא חושף מידע רגיש.
+    return {
+      error: `לא הצלחנו להתחבר כרגע. נסו שוב בעוד רגע. (קוד: ${error.code ?? error.status ?? "לא ידוע"})`,
+    };
   }
 
   redirect("/dashboard");
